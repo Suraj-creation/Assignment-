@@ -37,6 +37,9 @@ Rules:
 - Naming or asking for a new visit time is reschedule.
 - do_not_call only when they never want another call from us. "Call me later", "I am driving" or
   "baad mein call karo" is call_later.
+- problem is always in English, also when the customer speaks Hindi.
+- landmark is the place name only, always in Latin letters: "हनुमान मंदिर के पास" is "Hanuman Mandir",
+  "opposite City Mall" is "City Mall".
 - question is filled whenever they ask about price, timing, warranty, payment or the service."""
 
 PROMPT = ChatPromptTemplate.from_messages([("system", SYSTEM), ("human", "{text}")])

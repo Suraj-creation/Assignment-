@@ -20,7 +20,7 @@ from pydantic import BaseModel
 
 from .config import ROOT, settings
 
-RECORDINGS = ROOT / "data" / "llm_recordings.json"
+RECORDINGS = ROOT / "data" / "recordings"
 
 
 class LLMUnavailable(RuntimeError):
@@ -32,16 +32,17 @@ class LLMRefused(LLMUnavailable):
 
 
 class RecordingCache(BaseCache):
-    """A LangChain cache backed by one readable JSON file."""
+    """A LangChain cache in one readable JSON file per output schema.
 
-    def __init__(self, path: Path, mode: str):
-        self.path, self.mode = path, mode
+    The key covers the prompt and the schema, so changing either one needs a new recording."""
+
+    def __init__(self, path: Path, mode: str, schema: str):
+        self.path, self.mode, self.schema = path, mode, schema
         self.lock = threading.Lock()
         self.saved: dict[str, list[dict]] = json.loads(path.read_text()) if path.exists() else {}
 
-    @staticmethod
-    def _key(prompt: str) -> str:
-        return hashlib.sha256(prompt.encode()).hexdigest()[:24]
+    def _key(self, prompt: str) -> str:
+        return hashlib.sha256(f"{self.schema}\n{prompt}".encode()).hexdigest()[:24]
 
     def lookup(self, prompt: str, llm_string: str):
         tool_calls = self.saved.get(self._key(prompt))
@@ -93,17 +94,21 @@ def _openai(cache):
 
 
 @lru_cache
-def _cache() -> RecordingCache | None:
+def _cache(schema: type[BaseModel]) -> RecordingCache | None:
     mode = settings().llm_mode
-    return None if mode == "live" else RecordingCache(RECORDINGS, mode)
+    if mode == "live":
+        return None
+    path = RECORDINGS / f"{schema.__name__}.json"
+    return RecordingCache(path, mode, json.dumps(schema.model_json_schema(), sort_keys=True))
 
 
 def structured_chain(prompt: ChatPromptTemplate, schema: type[BaseModel]) -> Runnable:
     """prompt -> model -> validated Pydantic object, with OpenAI as backup if both are set up."""
     s = settings()
-    models = [_azure(_cache()) if s.llm_provider == "azure_openai" else _openai(_cache())]
+    cache = _cache(schema)
+    models = [_azure(cache) if s.llm_provider == "azure_openai" else _openai(cache)]
     if s.llm_provider == "azure_openai" and s.openai_api_key and s.llm_mode != "replay":
-        models.append(_openai(_cache()))
+        models.append(_openai(cache))
     chains = [prompt | m.with_structured_output(schema, method="function_calling", strict=True)
               for m in models]  # fmt: skip
     return chains[0].with_fallbacks(chains[1:]) if len(chains) > 1 else chains[0]

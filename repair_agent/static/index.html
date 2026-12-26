@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair visits: tomorrow</title>
+<style>
+  :root {
+    --ink: #1d2733; --soft: #5a6877; --line: #d9dfe5; --paper: #f5f7f8; --card: #fff;
+    --brand: #0b5c8c; --ok: #1c7a4b; --ok-bg: #e5f4ec; --hold: #96590a; --hold-bg: #fdf1dc;
+    --bad: #b3261e; --bad-bg: #fbe9e7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 15px/1.45 system-ui, "Noto Sans", "Noto Sans Devanagari", sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 14px 24px;
+           background: var(--card); border-bottom: 1px solid var(--line); }
+  h1 { font-size: 19px; margin: 0; } h2 { font-size: 16px; margin: 0 0 10px; }
+  #status { color: var(--soft); flex: 1; min-width: 200px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 24px; padding: 20px 24px; }
+  section { margin-bottom: 26px; }
+  button { font: inherit; padding: 7px 13px; border-radius: 7px; border: 1px solid var(--line);
+           background: var(--card); color: var(--ink); cursor: pointer; }
+  button.main { background: var(--brand); border-color: var(--brand); color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #7fb8dc; }
+  select, input { font: inherit; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--line); background: #fff; }
+  .grid { display: grid; grid-template-columns: 104px repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .grid .head { font-weight: 600; padding: 2px 4px; }
+  .slot { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; min-height: 92px; }
+  .slot p { margin: 3px 0 0; color: var(--soft); font-size: 13px; }
+  .slot.off { background: none; border-style: dashed; color: var(--soft); min-height: 0; font-size: 13px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: #e8edf1; color: var(--soft); }
+  .confirmed { background: var(--ok-bg); color: var(--ok); } .held, .offered { background: var(--hold-bg); color: var(--hold); }
+  .high { background: var(--bad-bg); color: var(--bad); }
+  .case { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 11px 14px; margin-bottom: 8px; }
+  .case p { margin: 5px 0 9px; } .row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .plain li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .plain small { color: var(--soft); }
+  .link { border: 0; background: none; padding: 0; color: var(--brand); text-decoration: underline; }
+  #phone { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: sticky; top: 16px; }
+  #talk { height: 330px; overflow-y: auto; margin: 12px 0; padding: 4px; display: flex; flex-direction: column; gap: 8px; }
+  .say { max-width: 88%; padding: 8px 11px; border-radius: 11px; background: #eaf1f6; }
+  .say.me { align-self: flex-end; background: var(--ok-bg); } .say.note { align-self: center; background: none; color: var(--soft); font-size: 13px; }
+  #keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 9px; }
+  #say-form { display: flex; gap: 6px; } #say-form input { flex: 1; min-width: 0; }
+  .quiet { color: var(--soft); }
+  dialog { border: 1px solid var(--line); border-radius: 12px; max-width: 640px; width: 92%; padding: 20px; }
+  pre { background: var(--paper); padding: 11px; border-radius: 8px; white-space: pre-wrap; font-size: 13px; }
+  @media (max-width: 1000px) { main { grid-template-columns: minmax(0, 1fr); } #phone { position: static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Repair visits</h1>
+  <span id="status" role="status"></span>
+  <button class="main" id="run">Call everyone</button>
+  <button id="reset">Reset mock data</button>
+</header>
+<main>
+  <div>
+    <section><h2>Schedule by technician</h2><div class="grid" id="schedule"></div></section>
+    <section><h2>Needs a person</h2><div id="cases"></div></section>
+    <section><h2>Calls</h2><ul class="plain" id="calls"></ul></section>
+    <section><h2>Decisions and reasons</h2><ul class="plain" id="decisions"></ul></section>
+  </div>
+  <aside>
+    <div id="phone">
+      <h2>Be the customer</h2>
+      <div class="row">
+        <select id="visit" aria-label="Visit to call about" style="max-width:100%"></select>
+        <button id="call" class="main">Start call</button>
+        <label class="row quiet"><input type="checkbox" id="aloud"> Read aloud</label>
+      </div>
+      <div id="talk" aria-live="polite"><div class="say note">Pick a visit and start the call. Answer with the keys, by typing or by voice, in Hindi or English.</div></div>
+      <div id="keys"></div>
+      <form id="say-form">
+        <input id="text" placeholder="Say something" aria-label="What the customer says" autocomplete="off">
+        <button type="button" id="mic" title="Speak">Speak</button><button>Send</button>
+      </form>
+    </div>
+  </aside>
+</main>
+<dialog id="detail"><div id="detail-body"></div><form method="dialog"><button>Close</button></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id);
+const SLOTS = {"09-11": "9–11 AM", "11-13": "11 AM–1 PM", "14-16": "2–4 PM", "16-18": "4–6 PM"};
+const words = (s) => s.replaceAll("_", " ");
+let call = null, language = "en";
+
+// All text goes in through textContent, so nothing a customer says can become HTML.
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter((c) => c !== null && c !== undefined));
+  return node;
+}
+
+async function api(path, body) {
+  const options = body === undefined ? {} : {
+    method: "POST", body: JSON.stringify(body),
+    headers: {"Content-Type": "application/json", "X-Requested-With": "console"},
+  };
+  const response = await fetch(path, options);
+  const data = await response.json();
+  if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "The request was not accepted");
+  return data;
+}
+const attempt = (work) => async (event) => {
+  event?.preventDefault();
+  try { await work(event); } catch (error) { $("status").textContent = error.message; }
+};
+
+function showSchedule(rows) {
+  const people = [...new Set(rows.map((r) => r.technician))];
+  const cells = [el("div"), ...people.map((p) => el("div", {className: "head", textContent: p}))];
+  for (const [code, label] of Object.entries(SLOTS)) {
+    cells.push(el("div", {className: "head", textContent: label}));
+    for (const person of people) {
+      const r = rows.find((x) => x.technician === person && x.slot === code);
+      if (!r) { cells.push(el("div", {className: "slot off", textContent: "Not working"})); continue; }
+      const status = {booked: "not confirmed yet", held: "on hold, do not travel"}[r.slot_status] ?? r.slot_status;
+      cells.push(el("div", {className: "slot"},
+        el("span", {className: `tag ${r.slot_status}`, textContent: status}),
+        r.visit && el("div", {}, el("strong", {textContent: r.customer}), ` ${r.appliance}`),
+        r.problem && el("p", {textContent: r.problem}),
+        r.visit && el("p", {textContent: r.reason})));
+    }
+  }
+  $("schedule").replaceChildren(...cells);
+}
+
+function showCases(cases) {
+  if (!cases.length) return $("cases").replaceChildren(el("p", {className: "quiet", textContent: "Nothing is waiting for a person."}));
+  $("cases").replaceChildren(...cases.map((c) => {
+    const act = (label, action) => el("button", {textContent: label, onclick: attempt(async () => {
+      const extra = action === "move" ? {day: day.value, slot: slot.value} : {};
+      await api(`/api/cases/${encodeURIComponent(c._id)}/resolve`, {action, ...extra});
+      await refresh();
+    })});
+    const day = el("input", {type: "date", ariaLabel: "New day", value: nextDay});
+    const slot = el("select", {ariaLabel: "New time"}, ...Object.entries(SLOTS).map(([v, t]) => new Option(t, v)));
+    const buttons = c.human.blocking
+      ? [act("Keep the visit", "confirm"), act("Cancel and free the slot", "release")]
+      : [act("Done", "close")];
+    if (c.human.blocking || c.human.code === "needs_new_time") buttons.push(act("Move to", "move"), day, slot);
+    return el("div", {className: "case"},
+      el("div", {className: "row"}, el("strong", {textContent: c.customer}),
+        el("span", {className: `tag ${c.human.urgency === "high" ? "high" : ""}`,
+                    textContent: (c.human.urgency === "high" ? "urgent: " : "") + words(c.human.code)})),
+      el("p", {textContent: c.reason}), el("div", {className: "row"}, ...buttons));
+  }));
+}
+
+async function showCall(id) {
+  const c = await api(`/api/calls/${encodeURIComponent(id)}`);
+  $("detail-body").replaceChildren(
+    el("h2", {textContent: `${c.customer}: ${words(c.outcome)}`}),
+    ...c.transcript.map((t) => el("p", {}, el("strong", {textContent: t.speaker === "agent" ? "Agent: " : "Customer: "}),
+      t.kind === "key" ? `pressed ${t.text}` : t.text || `(${words(t.kind)})`)),
+    el("h2", {textContent: "Extracted JSON"}), el("pre", {textContent: JSON.stringify(c.extracted_json, null, 2)}));
+  $("detail").showModal();
+}
+
+let nextDay = "", casesShown = "";
+async function refresh() {
+  const d = await api("/api/day");
+  const date = new Date(`${d.day}T00:00`);
+  $("title").textContent = "Repair visits, " + date.toLocaleDateString("en-IN", {weekday: "long", day: "numeric", month: "long"});
+  date.setDate(date.getDate() + 1);
+  nextDay = [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+  $("status").textContent = d.error ? `The last run failed: ${d.error}`
+    : d.running ? "Calling customers and building the schedule…"
+    : d.waiting_for_human ? "Paused. Visits on hold need a person."
+    : d.to_call.length ? `${d.to_call.length} visits to confirm` : "The schedule is final.";
+  $("run").disabled = d.running || d.waiting_for_human || !d.to_call.length;
+  $("reset").disabled = d.running;
+  showSchedule(d.schedule);
+  const key = JSON.stringify(d.cases);          // redraw only on change, so typing is not lost
+  if (key !== casesShown) { showCases(d.cases); casesShown = key; }
+  $("calls").replaceChildren(...(d.calls.length ? d.calls.map((c) => el("li", {},
+    el("button", {className: "link", textContent: c.customer, onclick: attempt(() => showCall(c._id))}),
+    ` ${words(c.outcome)} `, el("small", {textContent: `${c.visit_id}, attempt ${c.attempt}`})))
+    : [el("li", {className: "quiet", textContent: "No calls yet."})]));
+  $("decisions").replaceChildren(...d.decisions.map((x) => el("li", {},
+    el("strong", {textContent: words(x.action)}), ` ${x.reason} `, el("small", {textContent: x.customer ?? ""}))));
+  if (!call) $("visit").replaceChildren(...d.to_call.map((v) => new Option(`${v.customer}, ${v.appliance} (${v.language})`, v.id)));
+  $("visit").hidden = !d.to_call.length;
+  $("call").disabled = !!call || !d.to_call.length;
+  return d;
+}
+
+function bubble(text, who = "") {
+  $("talk").append(el("div", {className: `say ${who}`, textContent: text}));
+  $("talk").scrollTop = $("talk").scrollHeight;
+}
+async function hear(turn) {
+  language = turn.language;
+  if (turn.say) bubble(turn.say);
+  if ($("aloud").checked && turn.say) {
+    const speech = new SpeechSynthesisUtterance(turn.say);
+    speech.lang = language === "hi" ? "hi-IN" : "en-IN";
+    speechSynthesis.speak(speech);
+  }
+  call = turn.done ? null : turn.call_id;
+  if (turn.done) bubble(`Call ended: ${words(turn.outcome)}`, "note");
+  setKeys();
+  if (turn.done) await refresh();
+}
+async function act(kind, text = "") {
+  if (!call) return;
+  bubble(kind === "key" ? `Pressed ${text}` : text || `(${words(kind)})`, "me");
+  $("text").value = "";
+  await hear(await api(`/api/calls/${encodeURIComponent(call)}/reply`, {kind, text}));
+}
+function setKeys() {
+  for (const b of $("phone").querySelectorAll("#keys button, #say-form button, #say-form input")) b.disabled = !call;
+  $("call").disabled = !!call;
+}
+
+for (const key of "1234567890") $("keys").append(el("button", {type: "button", textContent: key, onclick: attempt(() => act("key", key))}));
+$("keys").append(...["no_answer", "silence", "hangup"].map((k) => el("button", {type: "button", textContent: k === "hangup" ? "hang up" : words(k),
+  style: "font-size:12px;padding:7px 2px", onclick: attempt(() => act(k))})));
+$("call").onclick = attempt(async () => {
+  $("talk").replaceChildren();
+  await hear(await api("/api/calls", {visit_id: $("visit").value}));
+});
+$("say-form").onsubmit = attempt(() => { const t = $("text").value.trim(); if (t) return act("speech", t); });
+$("mic").onclick = () => {
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition) { $("status").textContent = "This browser cannot listen. Use Chrome, or type."; return; }
+  const ear = new Recognition();
+  ear.lang = language === "hi" ? "hi-IN" : "en-IN";
+  ear.onresult = attempt((e) => act("speech", e.results[0][0].transcript));
+  ear.onerror = (e) => { $("status").textContent = `Could not listen: ${e.error}`; };
+  ear.start();
+};
+$("run").onclick = attempt(async () => { await api("/api/day/run", {}); await refresh(); });
+$("reset").onclick = attempt(async () => {
+  if (!confirm("Delete all calls and decisions and load the mock data again?")) return;
+  await api("/api/day/reset", {}); call = null; setKeys(); await refresh();
+});
+setKeys(); attempt(refresh)();
+setInterval(() => refresh().catch(() => {}), 1500);
+</script>
+</body>
+</html>

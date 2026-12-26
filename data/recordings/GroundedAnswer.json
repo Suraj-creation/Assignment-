@@ -1,0 +1,89 @@
+{
+ "0323677ecb9584c0e7893995": [
+  {
+   "args": {
+    "answer": "A full gas refill for a split or window air conditioner costs ₹2,499.",
+    "source_ids": [
+     "price_list#air-conditioner-gas-refill"
+    ],
+    "status": "answered"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ],
+ "0730b819d4645ade47f64fd3": [
+  {
+   "args": {
+    "answer": "",
+    "source_ids": [],
+    "status": "not_found"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ],
+ "1963e8fb5fd05eeee6645323": [
+  {
+   "args": {
+    "answer": "The total cost of repairing a fault is known only after inspection. The visit and inspection charge is ₹299, which is waived if you go ahead with the repair.",
+    "source_ids": [
+     "price_list#visit-and-inspection-charge"
+    ],
+    "status": "partial"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ],
+ "465131a67cc5d02d3248de05": [
+  {
+   "args": {
+    "answer": "विज़िट और निरीक्षण शुल्क ₹299 है। यदि आप मरम्मत कराते हैं, तो यह शुल्क माफ़ हो जाता है।",
+    "source_ids": [
+     "price_list#visit-and-inspection-charge"
+    ],
+    "status": "answered"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ],
+ "497bc491139bc410353ab9f0": [
+  {
+   "args": {
+    "answer": "The visit and inspection charge is ₹299. It is waived if you go ahead with the repair.",
+    "source_ids": [
+     "price_list#visit-and-inspection-charge"
+    ],
+    "status": "answered"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ],
+ "83a77258b32d16ed9b53b598": [
+  {
+   "args": {
+    "answer": "",
+    "source_ids": [],
+    "status": "not_found"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ],
+ "ab308bc424004fbfa5c8fcf6": [
+  {
+   "args": {
+    "answer": "The total cost of repairing a fault is known only after inspection. The visit and inspection charge is ₹299, which is waived if you go ahead with the repair.",
+    "source_ids": [
+     "price_list#visit-and-inspection-charge"
+    ],
+    "status": "partial"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ]
+}
