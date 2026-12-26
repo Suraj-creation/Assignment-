@@ -1,0 +1,41 @@
+{
+  "technicians": [
+    {"id": "T1", "name": "Ravi Kumar", "skills": ["refrigerator", "washing machine", "microwave"], "slots": ["09-11", "11-13", "14-16", "16-18"]},
+    {"id": "T2", "name": "Anita Desai", "skills": ["air conditioner", "geyser"], "slots": ["09-11", "11-13", "14-16"]},
+    {"id": "T3", "name": "Imran Sheikh", "skills": ["washing machine", "water purifier", "television", "microwave"], "slots": ["11-13", "14-16", "16-18"]}
+  ],
+  "customers": [
+    {"id": "C01", "name": "Priya Nair", "phone": "+910000000001", "language": "en", "address": "14 Lake View Road"},
+    {"id": "C02", "name": "Suresh Patil", "phone": "+910000000002", "language": "en", "address": "7 Station Road"},
+    {"id": "C03", "name": "Meera Joshi", "phone": "+910000000003", "language": "en", "address": "22 Temple Street"},
+    {"id": "C04", "name": "Rajesh Verma", "phone": "+910000000004", "language": "hi", "address": "5 Gandhi Nagar"},
+    {"id": "C05", "name": "Farah Khan", "phone": "+910000000005", "language": "en", "address": "31 Hill Road"},
+    {"id": "C06", "name": "Sunita Yadav", "phone": "+910000000006", "language": "hi", "address": "9 Nehru Colony"},
+    {"id": "C07", "name": "Arjun Rao", "phone": "+910000000007", "language": "en", "address": "18 Palm Avenue"},
+    {"id": "C08", "name": "Deepak Shah", "phone": "+910000000008", "language": "en", "address": "3 Market Lane"},
+    {"id": "C09", "name": "Kavita Iyer", "phone": "+910000000009", "language": "en", "address": "40 Garden Street"},
+    {"id": "C10", "name": "Mohan Das", "phone": "+910000000010", "language": "hi", "address": "12 Civil Lines"},
+    {"id": "C11", "name": "Asha Menon", "phone": "+910000000011", "language": "en", "address": "27 River Road"},
+    {"id": "C12", "name": "Vikram Singh", "phone": "+910000000012", "language": "hi", "address": "8 Fort Road"},
+    {"id": "C13", "name": "Neha Gupta", "phone": "+910000000013", "language": "en", "address": "16 College Road"},
+    {"id": "C14", "name": "Imtiaz Ali", "phone": "+910000000014", "language": "en", "address": "2 Mill Street"}
+  ],
+  "visits": [
+    {"id": "V01", "customer_id": "C01", "appliance": "refrigerator", "technician_id": "T1", "slot": "09-11"},
+    {"id": "V02", "customer_id": "C02", "appliance": "washing machine", "technician_id": "T1", "slot": "11-13"},
+    {"id": "V03", "customer_id": "C03", "appliance": "microwave", "technician_id": "T1", "slot": "14-16"},
+    {"id": "V04", "customer_id": "C04", "appliance": "refrigerator", "technician_id": "T1", "slot": "16-18"},
+    {"id": "V05", "customer_id": "C05", "appliance": "air conditioner", "technician_id": "T2", "slot": "09-11"},
+    {"id": "V06", "customer_id": "C06", "appliance": "geyser", "technician_id": "T2", "slot": "11-13"},
+    {"id": "V07", "customer_id": "C07", "appliance": "air conditioner", "technician_id": "T2", "slot": "14-16"},
+    {"id": "V08", "customer_id": "C08", "appliance": "water purifier", "technician_id": "T3", "slot": "14-16"},
+    {"id": "V09", "customer_id": "C09", "appliance": "washing machine", "technician_id": "T3", "slot": "11-13"},
+    {"id": "V10", "customer_id": "C10", "appliance": "television", "technician_id": "T3", "slot": "16-18"}
+  ],
+  "waiting_list": [
+    {"id": "W1", "customer_id": "C11", "appliance": "refrigerator", "problem": "not cooling", "preferred_slots": ["14-16", "16-18"], "waiting_days": 5},
+    {"id": "W2", "customer_id": "C12", "appliance": "air conditioner", "problem": "water leaking indoors", "preferred_slots": ["09-11"], "waiting_days": 4},
+    {"id": "W3", "customer_id": "C13", "appliance": "washing machine", "problem": "drum does not spin", "preferred_slots": ["16-18"], "waiting_days": 3},
+    {"id": "W4", "customer_id": "C14", "appliance": "television", "problem": "no picture", "preferred_slots": ["16-18"], "waiting_days": 1}
+  ]
+}

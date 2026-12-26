@@ -1,0 +1,996 @@
+{
+ "0268d727bc64ef12e9d8dfa1": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "confirm",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": "2026-12-29",
+    "slot_windows": [
+     "09-11"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "02e9baefbcc084d50e1f6297": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "wants_human",
+    "landmark": null,
+    "language": "hi",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "041221453ad079e57fba83bd": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": "old post office",
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "0690af3d7d92873114e4b2aa": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "unclear",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "081ae35342668e3fb93d6856": [
+  {
+   "args": {
+    "answer": "The total cost of repairing a fault is not known until after inspection. The visit and inspection charge is ₹299, which is waived if you go ahead with the repair.",
+    "source_ids": [
+     "price_list#visit-and-inspection-charge"
+    ],
+    "status": "partial"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ],
+ "0abc74f6ff6be82d9c9095fb": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "question",
+    "landmark": null,
+    "language": "hi",
+    "problem": "AC not cooling",
+    "question": "How much will the repair cost?",
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "0cd6551d423cf1616af73ac7": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": null,
+    "language": "en",
+    "problem": "does not heat food",
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "0e7843632fedc0f6c310e6e6": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": "हनुमान मंदिर",
+    "language": "hi",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "14891d6e03df51fc4872eb56": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "confirm",
+    "landmark": null,
+    "language": "hi",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": "2026-12-29",
+    "slot_windows": [
+     "16-18"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "1786153ead7ae2550beded35": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "not_home",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "1a104628573565f8a21c86a8": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "reschedule",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": [
+     "14-16",
+     "16-18"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "1dd08d39ee0cc903064972bb": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "call_later",
+    "landmark": null,
+    "language": "hi",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "23874387e648900077fb7f02": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "reschedule",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": [
+     "14-16",
+     "16-18"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "2cd1bccc610ca19899b7bc36": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "reschedule",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": [
+     "14-16",
+     "16-18"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "2f248cb19fba9e2ffbbaa459": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "unclear",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "329e7425ed547f1c69e0037b": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": "Green Park metro station",
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "3434921d54cd64a29ebe258d": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": null,
+    "language": "en",
+    "problem": "not cooling",
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "3501965151254df991785ee2": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": "Green Park metro station",
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "3b781d8907490294e7e1e853": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "reschedule",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": "2026-12-29",
+    "slot_windows": [
+     "14-16"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "3d2d4d6830c2fa10dcebe553": [
+  {
+   "args": {
+    "answer": "",
+    "source_ids": [],
+    "status": "not_found"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ],
+ "439e835fbf40c83cc6f966a8": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "cancel",
+    "landmark": null,
+    "language": "hi",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "45898d6f0dad9212bb753b07": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": null,
+    "language": "en",
+    "problem": "cools very slowly and makes a loud noise",
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "5906c730f8832c5c5b768c60": [
+  {
+   "args": {
+    "answer": "A full gas refill for a split or window air conditioner costs ₹2,499.",
+    "source_ids": [
+     "price_list#air-conditioner-gas-refill"
+    ],
+    "status": "answered"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ],
+ "62c4db6f7496424e2f37a1df": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": null,
+    "language": "en",
+    "problem": "drum is not spinning",
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "68f216a6bcbad15f663a3c58": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "question",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": "repair cost",
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "6c5741d4a0387f9326b226ac": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "confirm",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": "2026-12-29",
+    "slot_windows": [
+     "14-16"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "72b58c4287e7c5559f696e3f": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": "kila road",
+    "language": "hi",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "7549b6aa1bdbe36dc8e227b5": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "reschedule",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": "2026-12-31",
+    "slot_windows": [
+     "09-11"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "7c0e41d51995b79b3dac7706": [
+  {
+   "args": {
+    "answer": "विज़िट और निरीक्षण शुल्क ₹299 है। यदि आप मरम्मत कराते हैं, तो यह शुल्क माफ़ हो जाता है।",
+    "source_ids": [
+     "price_list#visit-and-inspection-charge"
+    ],
+    "status": "answered"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ],
+ "840c1262d3b87287ad9d54d0": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": null,
+    "language": "en",
+    "problem": "makes a loud noise",
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "871752a3747aa1f93c2cdb7d": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": "Shiv temple",
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "881e99695541e4e70dd0d954": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "unclear",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "8f7a48ef340ac32cd73ee98c": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": null,
+    "language": "en",
+    "problem": "not cooling",
+    "question": "How much will the repair cost?",
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "908cd7f7b4641b9a950e2bd9": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": "flour mill",
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "959dbaa099af56c1280272f5": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "confirm",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "9a321e66a18aaa25344ca17f": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "confirm",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "a39862e7f8f99cec0cbb2e98": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": null,
+    "language": "en",
+    "problem": "not cooling",
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "a4e97c92f2e7ba0998cbf0e1": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "reschedule",
+    "landmark": null,
+    "language": "hi",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": null,
+    "slot_windows": [
+     "14-16"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "a8f4008022a136f18daa4fe8": [
+  {
+   "args": {
+    "answer": "",
+    "source_ids": [],
+    "status": "not_found"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ],
+ "af69ddfd96ab9a57b1d143a2": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": "Opposite City Mall",
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "afe37d42b6cf49791e0166c9": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": "City library",
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "b163a9b82ac60da21b8e34f7": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": "State Bank",
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "b310ab57272e2803c60de448": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "confirm",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": "2026-12-29",
+    "slot_windows": [
+     "14-16"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "b56ca34ae4b73b90f2a4d1ba": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "confirm",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": "2026-12-29",
+    "slot_windows": [
+     "09-11",
+     "11-13",
+     "14-16",
+     "16-18"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "b9c4471d0a44803ec8821a7a": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": null,
+    "language": "hi",
+    "problem": "water leaking from refrigerator",
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "bc1f384e5eca5041b62ef9bd": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "reschedule",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": "2026-12-29",
+    "slot_windows": [
+     "14-16"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "bf2a5013546a65f5e0233223": [
+  {
+   "args": {
+    "answer": "The total cost of repairing a fault is known only after inspection. The visit and inspection charge is ₹299, which is waived if you go ahead with the repair.",
+    "source_ids": [
+     "price_list#visit-and-inspection-charge"
+    ],
+    "status": "partial"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ],
+ "c0be9b655a38494e17ca8ef9": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "confirm",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": "2026-12-30",
+    "slot_windows": [
+     "11-13"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "c723816100e85d912745fe0e": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": null,
+    "language": "en",
+    "problem": "not cooling",
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "ce17ca3d679f0ef326da7bdc": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "reschedule",
+    "landmark": null,
+    "language": "hi",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": "2026-12-30",
+    "slot_windows": [
+     "09-11"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "cf252609103eaa319462c650": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "unclear",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "dde19297bd1e1eb30e3a1be8": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "reschedule",
+    "landmark": null,
+    "language": "hi",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": [
+     "16-18"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "e0bf3e17e8b70961e75bd4d1": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "confirm",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": "2026-12-30",
+    "slot_windows": [
+     "14-16"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "e0fe7618fb8ae1bb1c3fcc6e": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "give_details",
+    "landmark": "State Bank",
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "ec0106aabe055886c64ae4c8": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "call_later",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": false,
+    "slot_date": null,
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "ec45070df4f3a0b9e4d0f24b": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "confirm",
+    "landmark": null,
+    "language": "en",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": "2026-12-30",
+    "slot_windows": [
+     "09-11"
+    ]
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "fe21dbdc2f469982f04963e5": [
+  {
+   "args": {
+    "hazard": false,
+    "intent": "not_home",
+    "landmark": null,
+    "language": "hi",
+    "problem": null,
+    "question": null,
+    "slot_certain": true,
+    "slot_date": "2026-12-29",
+    "slot_windows": []
+   },
+   "id": "recorded",
+   "name": "CustomerReply"
+  }
+ ],
+ "feededdfb5eea4a445c67692": [
+  {
+   "args": {
+    "answer": "The visit and inspection charge is ₹299. It is waived if you go ahead with the repair.",
+    "source_ids": [
+     "price_list#visit-and-inspection-charge"
+    ],
+    "status": "answered"
+   },
+   "id": "recorded",
+   "name": "GroundedAnswer"
+  }
+ ]
+}
