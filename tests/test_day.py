@@ -77,7 +77,7 @@ def test_run_continues_after_a_crash_without_calling_twice(fresh):
     with pytest.raises(KeyboardInterrupt):
         day.run_day(fresh, caller)
     day.run_day(fresh, caller)
-    assert {"V05-1", "V01-1", "V10-1"} <= set(made)
+    assert sorted(made) == sorted(f"V{n:02}-1" for n in range(1, 11))  # each customer once
     assert len(pg.query("SELECT 1 FROM visits WHERE status = 'cancelled'")) == 10
 
 

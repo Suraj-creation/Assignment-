@@ -30,16 +30,16 @@ ORDER BY t.name, ts.slot;
 
 | technician | slot | slot_status | visit | customer | appliance | problem | address | reason |
 |---|---|---|---|---|---|---|---|---|
-| Anita Desai | 09-11 | confirmed | W2-T2-09 | Vikram Singh | air conditioner | water leaking indoors | 8 Fort Road (near kila road) | Waiting-list customer accepted Tuesday 29 December, 9 to 11 AM. |
+| Anita Desai | 09-11 | confirmed | W2-T2-09 | Vikram Singh | air conditioner | water leaking indoors | 8 Fort Road (near pani ki tanki) | Waiting-list customer accepted Tuesday 29 December, 9 to 11 AM. |
 | Anita Desai | 11-13 | held | V06 | Sunita Yadav | geyser | गीज़र से जलने की बदबू आ रही है | 9 Nehru Colony | Danger reported: "गीज़र से जलने की बदबू आ रही है". |
 | Anita Desai | 14-16 | confirmed | V07 | Arjun Rao | air conditioner | not cooling | 18 Palm Avenue (near Green Park metro station) | Customer confirmed the visit. |
 | Imran Sheikh | 11-13 | open |  |  |  |  |  |  |
 | Imran Sheikh | 14-16 | held | V08 | Deepak Shah | water purifier |  | 3 Market Lane | Wants no more calls, not confirmed; settle in writing. |
 | Imran Sheikh | 16-18 | confirmed | W4-T3-16 | Imtiaz Ali | television | no picture | 2 Mill Street (near flour mill) | Waiting-list customer accepted Tuesday 29 December, 4 to 6 PM. |
-| Ravi Kumar | 09-11 | confirmed | V01 | Priya Nair | refrigerator | not cooling | 14 Lake View Road (near Opposite City Mall) | Customer confirmed the visit. |
+| Ravi Kumar | 09-11 | confirmed | V01 | Priya Nair | refrigerator | not cooling | 14 Lake View Road (near City Mall) | Customer confirmed the visit. |
 | Ravi Kumar | 11-13 | held | V02 | Suresh Patil | washing machine |  | 7 Station Road | No answer after 3 calls, home may be locked. |
 | Ravi Kumar | 14-16 | confirmed | W1-T1-14 | Asha Menon | refrigerator | not cooling | 27 River Road (near old post office) | Waiting-list customer accepted Tuesday 29 December, 2 to 4 PM. |
-| Ravi Kumar | 16-18 | confirmed | V04 | Rajesh Verma | refrigerator | water leaking from refrigerator | 5 Gandhi Nagar (near हनुमान मंदिर) | Customer confirmed the visit. |
+| Ravi Kumar | 16-18 | confirmed | V04 | Rajesh Verma | refrigerator | water leaking from refrigerator | 5 Gandhi Nagar (near Hanuman Mandir) | Customer confirmed the visit. |
 
 ## MongoDB
 
@@ -116,7 +116,7 @@ ORDER BY t.name, ts.slot;
         "intent": "give_details",
         "language": "hi",
         "problem": null,
-        "landmark": "हनुमान मंदिर",
+        "landmark": "Hanuman Mandir",
         "slot_date": null,
         "slot_windows": [],
         "slot_certain": false,
@@ -144,7 +144,7 @@ ORDER BY t.name, ts.slot;
   "extracted_json": {
     "appliance": "refrigerator",
     "problem": "water leaking from refrigerator",
-    "landmark": "हनुमान मंदिर",
+    "landmark": "Hanuman Mandir",
     "service_date": "2026-12-29",
     "slot": "16-18",
     "slot_agreed": true,
@@ -152,7 +152,7 @@ ORDER BY t.name, ts.slot;
   },
   "outcome": "confirmed",
   "note": "",
-  "saved_at": "2026-12-26 16:57:12.774000+00:00"
+  "saved_at": "2026-12-26 17:10:49.043000+00:00"
 }
 ```
 

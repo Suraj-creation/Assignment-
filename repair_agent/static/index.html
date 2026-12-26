@@ -184,7 +184,10 @@ async function refresh() {
     : [el("li", {className: "quiet", textContent: "No calls yet."})]));
   $("decisions").replaceChildren(...d.decisions.map((x) => el("li", {},
     el("strong", {textContent: words(x.action)}), ` ${x.reason} `, el("small", {textContent: x.customer ?? ""}))));
-  if (!call) $("visit").replaceChildren(...d.to_call.map((v) => new Option(`${v.customer}, ${v.appliance} (${v.language})`, v.id)));
+  if (!call) {
+    const chosen = $("visit").value;            // keep the choice, or the wrong customer gets called
+    $("visit").replaceChildren(...d.to_call.map((v) => new Option(`${v.customer}, ${v.appliance} (${v.language})`, v.id, false, v.id === chosen)));
+  }
   $("visit").hidden = !d.to_call.length;
   $("call").disabled = !!call || !d.to_call.length;
   return d;
