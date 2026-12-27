@@ -1,6 +1,8 @@
-// Records docs/demo.webm: a real session with the live model, with captions.
-// Needs Playwright, the app on port 8000 with LLM_MODE=live, and the two database containers.
-//   OPS_PASSWORD=... PG=<postgres container> MONGO=<mongo container> node scripts/record_demo.js <output folder>
+// Records a captioned session of the console as a .webm video (convert to docs/demo.mp4 with ffmpeg).
+// Needs Playwright and the app on port 8000. Works with LLM_MODE=live or replay; captions say which.
+//   OPS_PASSWORD=... node scripts/record_demo.js <output folder>
+// Database shots use local psql and mongosh (PSQL, MONGOSH and PGPASSWORD override the defaults),
+// or the containers named in PG and MONGO.
 const {chromium} = require("playwright");
 const {execFileSync} = require("child_process");
 const fs = require("fs");
@@ -31,6 +33,9 @@ const start = Date.now();
           "color:#fff;font:600 21px/1.4 system-ui,sans-serif;padding:15px 40px;text-align:center";
         document.body.style.paddingBottom = "110px";
         document.body.append(bar);
+        const room = document.createElement("style");  // keep the keypad above the caption
+        room.textContent = "@media (min-width: 1151px) { aside { height: calc(100vh - 190px) !important } }";
+        document.head.append(room);
       }
       const dialog = document.querySelector("dialog[open]");
       (dialog ?? document.body).append(bar);
@@ -63,10 +68,12 @@ const start = Date.now();
   await page.goto("http://127.0.0.1:8000/");
   await wait(1);
   await page.click("#reset");
+  const live = await page.evaluate(() => fetch("/api/day").then((r) => r.json()).then((d) => d.mode !== "replay"));
+  const model = live ? "live model" : "recorded model answers, replayed";
   await caption("10 repair visits are booked for tomorrow. None is confirmed yet. 4 more customers are waiting.", 6);
 
   // 2. A Hindi call, live
-  await caption("Live call in Hindi. The customer first presses 7, a wrong key.", 1);
+  await caption(`A call in Hindi (${model}). The customer first presses 7, a wrong key.`, 2);
   await page.selectOption("#visit", "V04");
   await turn(() => page.click("#call"));
   await key("7");
@@ -78,7 +85,7 @@ const start = Date.now();
   await say("हाँ, यही समय ठीक है");
 
   // 3. RAG that admits what it does not know
-  await caption("Second live call: a question the agent cannot fully answer.", 1);
+  await caption("Second call: a question the agent cannot fully answer.", 1.5);
   await page.selectOption("#visit", "V07");
   await wait(3);   // longer than one refresh of the page
   if (await page.locator("#visit").inputValue() !== "V07") throw new Error("The chosen visit was lost");
@@ -86,11 +93,11 @@ const start = Date.now();
   await key("1");
   await say("The AC is not cooling. How much will the repair cost?");
   await caption("From the price list it gives only the ₹299 visit charge. It does not guess the rest: a colleague will call back.", 6);
-  await say("Green Park metro station");
-  await say("Yes, that is fine");
+  await say("Next to Green Park metro station");
+  await say("Yes, 2 to 4 is fine");
 
   // 4. The whole day
-  await caption("Now the remaining 8 customers, called in parallel (scripted customers, live model).", 2);
+  await caption(`Now the remaining 8 customers, called in parallel (scripted customers, ${model}).`, 3);
   await page.click("#run");
   await page.waitForFunction(() => document.getElementById("status").textContent.startsWith("Paused"), null, {timeout: 60000});
   await page.evaluate(() => window.scrollTo({top: 0, behavior: "smooth"}));
@@ -119,8 +126,9 @@ const start = Date.now();
   await wait(3);
 
   // 6. The databases, real output
-  const docker = (container, input, ...args) => {
-    try { return execFileSync("docker", ["exec", "-i", container, ...args], {input, stdio: ["pipe", "pipe", "pipe"]}).toString(); }
+  const run = (file, args, input = "") => {
+    const env = {...process.env, PGCLIENTENCODING: "UTF8", PGPASSWORD: process.env.PGPASSWORD ?? "postgres"};
+    try { return execFileSync(file, args, {input, env, stdio: ["pipe", "pipe", "pipe"]}).toString(); }
     catch (error) { return error.stderr.toString(); }
   };
   const terminal = async (command, text) => page.setContent(
@@ -128,7 +136,12 @@ const start = Date.now();
   ).then(() => page.evaluate(([c, t]) => {
     document.querySelector("div").textContent = "$ " + c; document.querySelector("pre").textContent = t;
   }, [command, text]));
-  const psql = (sql, ...args) => docker(process.env.PG, sql, "psql", "-U", "postgres", "repair", ...args);
+  const psql = (sql, ...args) => process.env.PG
+    ? run("docker", ["exec", "-i", process.env.PG, "psql", "-U", "postgres", "-d", "repair", ...args], sql)
+    : run(process.env.PSQL ?? "psql", ["-h", "127.0.0.1", "-U", "postgres", "-d", "repair", ...args], sql);
+  const mongosh = (query) => process.env.MONGO
+    ? run("docker", ["exec", "-i", process.env.MONGO, "mongosh", "repair", "--quiet", "--eval", query])
+    : run(process.env.MONGOSH ?? "mongosh", ["mongodb://127.0.0.1:27017/repair", "--quiet", "--eval", query]);
 
   const schedule = fs.readFileSync(path.join(repo, "queries/schedule_by_technician.sql"), "utf8");
   await terminal("psql -f queries/schedule_by_technician.sql",
@@ -140,7 +153,7 @@ const start = Date.now();
   await terminal(`psql -c "${twice}"`, refused);
   await caption("The same technician slot cannot be booked twice. The database itself refuses.", 6);
   const query = 'db.decision_logs.find({sent_to_human: true}, {_id: 0, customer: 1, "human.code": 1, case_status: 1}).forEach(c => print(JSON.stringify(c)))';
-  await terminal(`mongosh repair --eval '${query}'`, docker(process.env.MONGO, "", "mongosh", "repair", "--quiet", "--eval", query));
+  await terminal(`mongosh repair --eval '${query}'`, mongosh(query));
   await caption("MongoDB holds transcripts, extracted JSON and decision logs: here are the cases sent to a human.", 6);
   await caption("Results for all 8 test cases, the design pages and setup steps are in the repository.", 4);
 

@@ -64,14 +64,24 @@ def overview():
     transcripts = mongo.db().call_transcripts.find(
         {}, {"customer": 1, "visit_id": 1, "attempt": 1, "outcome": 1, "purpose": 1, "saved_at": 1}
     )
+    scripts = calls.customer_scripts()
     return {
         "day": service_day,
+        "mode": settings().llm_mode,
         "running": day_lock.locked(),
         "waiting_for_human": day.waiting_for_human(service_day),
         "error": last_error.get("day"),
         "schedule": pg.schedule_for(service_day),
+        "technicians": pg.query("SELECT name, skills FROM technicians ORDER BY name"),
+        "waiting": pg.query(
+            "SELECT c.name AS customer, w.appliance, w.problem, w.preferred_slots, w.status "
+            "FROM waiting_list w JOIN customers c ON c.id = w.customer_id "
+            "ORDER BY w.waiting_since, w.id"
+        ),
         "to_call": [
             {k: v[k] for k in ("id", "customer", "appliance", "slot", "language")}
+            # The scripted customer's lines: the console offers them as quick replies.
+            | {"suggest": scripts.get(v["id"], [["no_answer"]])[0]}
             for v in map(pg.get_visit, pg.visits_to_confirm(service_day))
         ],
         "cases": mongo.human_cases(),
@@ -143,7 +153,11 @@ def transcript(call_id: str):
     document = mongo.db().call_transcripts.find_one({"_id": call_id})
     if not document:
         raise HTTPException(404, "No such call")
-    return document
+    responses = pg.query(
+        "SELECT turn, kind, key_pressed, meaning FROM call_responses WHERE call_id = %s ORDER BY turn",
+        call_id,
+    )
+    return document | {"responses": responses}
 
 
 class NewCall(BaseModel):

@@ -3,6 +3,7 @@
 import hashlib
 import re
 import tarfile
+import threading
 import urllib.request
 from functools import lru_cache
 
@@ -22,6 +23,7 @@ from .llm import ask, structured_chain
 MODEL_URL = "https://chroma-onnx-models.s3.amazonaws.com/all-MiniLM-L6-v2/onnx.tar.gz"
 MODEL_SHA256 = "913d7300ceae3b2dbc2c50d1de4baacab4be7b9380491c27fab7418616a16ec3"
 MODEL_DIR = ROOT / ".models" / "all-MiniLM-L6-v2"
+_download_lock = threading.Lock()
 
 PROMPT = ChatPromptTemplate.from_messages(
     [
@@ -46,8 +48,9 @@ class MiniLM(Embeddings):
     question already translated to English."""
 
     def __init__(self):
-        if not (MODEL_DIR / "onnx" / "model.onnx").exists():
-            self._download()
+        with _download_lock:  # parallel calls can all ask the first FAQ question at once
+            if not (MODEL_DIR / "onnx" / "model.onnx").exists():
+                self._download()
         self.tokenizer = Tokenizer.from_file(str(MODEL_DIR / "onnx" / "tokenizer.json"))
         self.tokenizer.enable_truncation(256)
         self.tokenizer.enable_padding()
@@ -87,7 +90,7 @@ def load_passages() -> list[Document]:
     """One passage per '## heading', so every price stays with the service it belongs to."""
     passages = []
     for path in sorted((ROOT / "knowledge").glob("*.md")):
-        for section in re.split(r"^## ", path.read_text(), flags=re.MULTILINE)[1:]:
+        for section in re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.MULTILINE)[1:]:
             title, _, body = section.partition("\n")
             source = f"{path.stem}#{title.strip().lower().replace(' ', '-')}"
             passages.append(Document(f"{title.strip()}. {body.strip()}", metadata={"id": source}))

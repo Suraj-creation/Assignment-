@@ -11,7 +11,7 @@ from .domain import CallRequest
 
 
 def load_cases() -> list[dict]:
-    return json.loads((ROOT / "data" / "test_cases.json").read_text())
+    return json.loads((ROOT / "data" / "test_cases.json").read_text(encoding="utf-8"))
 
 
 def run_case(case: dict) -> dict:

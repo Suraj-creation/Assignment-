@@ -36,12 +36,12 @@ def query(sql: str, *params) -> list[dict]:
 def create_schema() -> None:
     with pool().connection() as conn:
         # prepare=False: a prepared statement may hold only one command, the file has many
-        conn.execute((Path(__file__).parent / "schema.sql").read_text(), prepare=False)
+        conn.execute((Path(__file__).parent / "schema.sql").read_text(encoding="utf-8"), prepare=False)
 
 
 def reset_mock_data(day: date) -> None:
     """Load the mock data: 10 visits on `day`, 3 technicians, 4 waiting customers."""
-    data = json.loads((ROOT / "data" / "mock_data.json").read_text())
+    data = json.loads((ROOT / "data" / "mock_data.json").read_text(encoding="utf-8"))
     with pool().connection() as conn, conn.transaction():
         conn.execute(
             "TRUNCATE customers, technicians, technician_slots, visits, waiting_list, "
@@ -197,7 +197,7 @@ def release_slot(visit_id: str) -> None:
 
 def schedule_for(day: date) -> list[dict]:
     """Every working slot of the day by technician, including open ones."""
-    sql = (ROOT / "queries" / "schedule_by_technician.sql").read_text().replace(":day", "%s")
+    sql = (ROOT / "queries" / "schedule_by_technician.sql").read_text(encoding="utf-8").replace(":day", "%s")
     return query(sql, day)
 
 

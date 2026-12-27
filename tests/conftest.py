@@ -10,7 +10,7 @@ import psycopg
 import pytest
 from psycopg import sql
 
-ADMIN_URL = os.environ.get("POSTGRES_URL", "postgresql://postgres:postgres@localhost:5432/repair")
+ADMIN_URL = os.environ.get("POSTGRES_URL", "postgresql://postgres:postgres@127.0.0.1:5432/repair")
 os.environ.setdefault("LLM_MODE", "replay")
 TEST_DB = os.environ.get("TEST_DB", "repair_test")
 os.environ["LANGSMITH_TRACING"] = os.environ.get("TEST_TRACING", "false")

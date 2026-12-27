@@ -1,5 +1,5 @@
 -- Tomorrow's schedule by technician.
--- Run: psql "$POSTGRES_URL" -v day="'2026-12-29'" -f queries/schedule_by_technician.sql
+-- Run: psql -v day="'2026-12-29'" -f queries/schedule_by_technician.sql "$POSTGRES_URL"
 SELECT t.name                                 AS technician,
        ts.slot,
        COALESCE(s.status, 'open')             AS slot_status,

@@ -59,12 +59,25 @@ def call_language(call_id: str) -> str:
 
 def _turn(call_id: str) -> dict:
     snapshot = call_graph().get_state(_config(call_id))
+    values = snapshot.values
     return {
         "call_id": call_id,
-        "say": snapshot.values.get("say", ""),
+        "say": values.get("say", ""),
         "done": not snapshot.next,
-        "outcome": snapshot.values.get("outcome"),
+        "outcome": values.get("outcome"),
+        # For the staff console: the JSON for the latest speech, and who is handling the call.
+        "understood": values.get("reply"),
+        "agent": _speaking(values),
     }
+
+
+def _speaking(values: dict) -> str:
+    """Which part of the call graph produced the latest words."""
+    if values.get("outcome") in ("urgent", "wants_human"):
+        return "handoff"
+    if (values.get("reply") or {}).get("question"):
+        return "faq"
+    return "detail" if values.get("choice") else "calling"
 
 
 def finish_call(call_id: str, error: Exception | None = None) -> dict:
@@ -158,7 +171,7 @@ def continue_live_call(call_id: str, kind: str, text: str = "") -> dict:
 
 @lru_cache
 def customer_scripts() -> dict[str, list[list[str]]]:
-    return json.loads((ROOT / "data" / "customer_scripts.json").read_text())
+    return json.loads((ROOT / "data" / "customer_scripts.json").read_text(encoding="utf-8"))
 
 
 def parse_action(line: str) -> tuple[str, str]:

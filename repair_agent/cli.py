@@ -2,6 +2,7 @@
 
 import argparse
 import logging
+import sys
 
 from rich.console import Console
 from rich.table import Table
@@ -46,6 +47,7 @@ def chat(visit_id: str) -> None:
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")  # Hindi must survive a Windows pipe
     parser = argparse.ArgumentParser(prog="repair-agent")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("setup", help="create tables; load mock data if the database is empty")

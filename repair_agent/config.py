@@ -28,8 +28,8 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     openai_model: str = "gpt-4o-mini"
 
-    postgres_url: str = "postgresql://postgres:postgres@localhost:5432/repair"
-    mongo_url: str = "mongodb://localhost:27017"
+    postgres_url: str = "postgresql://postgres:postgres@127.0.0.1:5432/repair"
+    mongo_url: str = "mongodb://127.0.0.1:27017"
     mongo_db: str = "repair"
 
     service_date: date | None = None

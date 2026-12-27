@@ -2,6 +2,9 @@
 
     LLM_MODE=live LANGSMITH_TRACING=true LANGSMITH_API_KEY=... python scripts/share_traces.py
 
+With LLM_MODE=replay no model key is needed: model answers come from the recordings, and the
+failed trace is caused by a line that has no recording.
+
 1. Successful: a customer asks an unanswerable price question and still confirms the visit.
 2. Failed: the same system with the model endpoint broken on purpose. The trace ends in an error;
    the customer hears an apology, the slot is held and a person gets an urgent case.
@@ -37,17 +40,21 @@ def share(client: Client, call_id: str) -> str:
 
 
 def main() -> None:
-    if os.environ.get("LANGSMITH_TRACING") != "true" or settings().llm_mode != "live":
-        raise SystemExit("Set LANGSMITH_TRACING=true, LANGSMITH_API_KEY and LLM_MODE=live")
+    if os.environ.get("LANGSMITH_TRACING") != "true":
+        raise SystemExit("Set LANGSMITH_TRACING=true and LANGSMITH_API_KEY")
     client, stamp = Client(), int(time.time())
-    script = ["key:1", "The AC is not cooling. How much will the repair cost?",
-              "Next to Green Park metro station", "Yes, that is fine"]  # fmt: skip
+    live = settings().llm_mode == "live"
+    script = calls.customer_scripts()["V07"][0]
+    print(f"Model answers: {'live' if live else 'replayed from data/recordings'}")
     setup.reset_all()
     run(f"trace-success-{stamp}", script)
 
     setup.reset_all()
-    settings().azure_openai_deployment = "deployment-that-does-not-exist"
-    settings().openai_api_key = ""  # no backup either
+    if live:
+        settings().azure_openai_deployment = "deployment-that-does-not-exist"
+        settings().openai_api_key = ""  # no backup either
+    else:  # a cached answer would hide a broken endpoint, so say something never recorded
+        script = [script[0], "Something no recording has an answer for"]
     run(f"trace-failed-{stamp}", script)
 
     client.flush()
@@ -56,7 +63,7 @@ def main() -> None:
         "failed": share(client, f"trace-failed-{stamp}"),
     }
     print(json.dumps(links, indent=2))
-    (ROOT / "docs" / "langsmith_traces.json").write_text(json.dumps(links, indent=2) + "\n")
+    (ROOT / "docs" / "langsmith_traces.json").write_text(json.dumps(links, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

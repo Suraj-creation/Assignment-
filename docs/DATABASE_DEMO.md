@@ -10,7 +10,7 @@ Schema: [`repair_agent/schema.sql`](../repair_agent/schema.sql)
 
 ```sql
 -- Tomorrow's schedule by technician.
--- Run: psql "$POSTGRES_URL" -v day="'2026-12-29'" -f queries/schedule_by_technician.sql
+-- Run: psql -v day="'2026-12-29'" -f queries/schedule_by_technician.sql "$POSTGRES_URL"
 SELECT t.name                                 AS technician,
        ts.slot,
        COALESCE(s.status, 'open')             AS slot_status,
@@ -152,7 +152,7 @@ ORDER BY t.name, ts.slot;
   },
   "outcome": "confirmed",
   "note": "",
-  "saved_at": "2026-12-26 17:10:49.043000+00:00"
+  "saved_at": "2026-12-27 07:28:00.577000+00:00"
 }
 ```
 

@@ -39,7 +39,9 @@ class RecordingCache(BaseCache):
     def __init__(self, path: Path, mode: str, schema: str):
         self.path, self.mode, self.schema = path, mode, schema
         self.lock = threading.Lock()
-        self.saved: dict[str, list[dict]] = json.loads(path.read_text()) if path.exists() else {}
+        self.saved: dict[str, list[dict]] = (
+            json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        )
 
     def _key(self, prompt: str) -> str:
         return hashlib.sha256(f"{self.schema}\n{prompt}".encode()).hexdigest()[:24]
@@ -60,7 +62,9 @@ class RecordingCache(BaseCache):
                 {"name": call["name"], "args": call["args"], "id": "recorded"}
                 for call in return_val[0].message.tool_calls
             ]
-            self.path.write_text(json.dumps(self.saved, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+            self.path.write_text(
+                json.dumps(self.saved, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8"
+            )
 
     def clear(self, **kwargs) -> None:
         self.saved = {}

@@ -43,17 +43,17 @@ def test_understanding(text, expected):
     assert {key: reply[key] for key in expected} == expected
 
 
-@pytest.mark.parametrize("text", ["There is a burning smell", "fridge se spark nikal raha hai", "जलने की बदबू आ रही है", "धुआं निकल रहा है", "I got an electric shock", "chingari nikli"])  # fmt: skip
+@pytest.mark.parametrize("text", ["There is a burning smell", "fridge se spark nikal raha hai", "जलने की बदबू आ रही है", "धुआं निकल रहा है", "I got an electric shock", "chingari nikli", "something smells burnt", "gas is leaking from the geyser", "geyser se current aa raha hai", "गीज़र से करेंट आ रहा है", "the plug is melting"])  # fmt: skip
 def test_hazard_words(text):
     assert is_hazard(text)
 
 
-@pytest.mark.parametrize("text", ["It is not cooling", "फ्रिज से पानी टपक रहा है", "It makes a loud noise", "The drum is stuck"])  # fmt: skip
+@pytest.mark.parametrize("text", ["It is not cooling", "फ्रिज से पानी टपक रहा है", "It makes a loud noise", "The drum is stuck", "The ice in the freezer is melting", "How much is a gas refill?", "The burner knob is loose"])  # fmt: skip
 def test_ordinary_faults_are_not_hazards(text):
     assert not is_hazard(text)
 
 
-@pytest.mark.parametrize("text", ["Do not call me again", "don't call me anymore", "stop calling me", "dobara call mat karna", "मुझे दोबारा फोन मत करना"])  # fmt: skip
+@pytest.mark.parametrize("text", ["Do not call me again", "don't call me anymore", "stop calling me", "dobara call mat karna", "मुझे दोबारा फोन मत करना", "do not call this number again", "no more calls please"])  # fmt: skip
 def test_do_not_call_words(text):
     assert is_do_not_call(text)
 
@@ -108,7 +108,7 @@ def test_blocked_by_content_filter_becomes_unclear(monkeypatch):
 
 
 def test_training_samples_match_the_schema():
-    lines = (ROOT / "finetune" / "samples.jsonl").read_text().splitlines()
+    lines = (ROOT / "finetune" / "samples.jsonl").read_text(encoding="utf-8").splitlines()
     assert len(lines) == 10
     languages = set()
     for line in lines:

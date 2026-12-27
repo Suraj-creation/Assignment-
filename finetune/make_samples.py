@@ -52,7 +52,7 @@ def main() -> None:
             {"role": "assistant", "content": json.dumps(reply.model_dump(), ensure_ascii=False)},
         ]
         lines.append(json.dumps({"messages": messages}, ensure_ascii=False))
-    (Path(__file__).parent / "samples.jsonl").write_text("\n".join(lines) + "\n")
+    (Path(__file__).parent / "samples.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

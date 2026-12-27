@@ -51,6 +51,26 @@ def test_talk_to_the_agent_then_run_the_day(fresh):
     assert case["_id"] not in [c["_id"] for c in wait_until_idle()["cases"]]
 
 
+def test_console_data(fresh):
+    overview = client.get("/api/day", **STAFF).json()
+    assert overview["mode"] == "replay" and len(overview["waiting"]) == 4
+    assert [t["name"] for t in overview["technicians"]] == ["Anita Desai", "Imran Sheikh", "Ravi Kumar"]
+    first = overview["to_call"][0]
+    assert first["id"] == "V01" and first["suggest"][0] == "key:7"
+
+    turn = client.post("/api/calls", json={"visit_id": "V01"}, **STAFF).json()
+    assert turn["agent"] == "calling" and turn["understood"] is None
+    url = f"/api/calls/{turn['call_id']}/reply"
+    client.post(url, json={"kind": "key", "text": "7"}, **STAFF)
+    turn = client.post(url, json={"kind": "key", "text": "1"}, **STAFF).json()
+    assert turn["agent"] == "detail"
+    turn = client.post(url, json={"kind": "speech", "text": first["suggest"][2]}, **STAFF).json()
+    assert turn["understood"]["intent"] == "give_details" and turn["understood"]["problem"]
+    client.post(url, json={"kind": "hangup"}, **STAFF)
+    saved = client.get(f"/api/calls/{turn['call_id']}", **STAFF).json()["responses"]
+    assert [r["meaning"] for r in saved] == ["wrong_key", "confirm", "give_details", "hangup"]
+
+
 def twilio(path, **form):
     signature = RequestValidator("test-token").compute_signature(f"https://example.test{path}", form)
     return client.post(path, data=form, headers={"X-Twilio-Signature": signature})

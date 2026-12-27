@@ -15,9 +15,29 @@ docker compose up --build
 
 Open http://localhost:8000 (user `ops`, password `change-me`) and press **Call everyone**. In about ten seconds you see the schedule, the cases for staff, every transcript and every reason.
 
-To play the customer yourself under **Be the customer**, with free text or your voice, the agent needs a live model. Set `LLM_MODE=live` and the `AZURE_OPENAI_*` values in `.env` (or `LLM_PROVIDER=openai` with `OPENAI_API_KEY`), then start again. Speech uses the browser's own speech recognition, so use Chrome.
+Under **Be the customer** you play one customer yourself. Without a model key it offers that customer's scripted replies as buttons. For free text or your voice the agent needs a live model: set `LLM_MODE=live` and the `AZURE_OPENAI_*` values in `.env` (or `LLM_PROVIDER=openai` with `OPENAI_API_KEY`), then start again. Speech uses the browser's own speech recognition, so use Chrome.
 
-<details><summary>Without Docker for the app, and the command line</summary>
+### Windows without Docker
+
+Install PostgreSQL and MongoDB on the default ports. In the PostgreSQL installer set the password to `postgres`. In the MongoDB installer keep "Install as a Service". Tested with PostgreSQL 16 and MongoDB 8.0.
+
+```powershell
+winget install PostgreSQL.PostgreSQL.16 --interactive
+winget install MongoDB.Server --version 8.0.17 --interactive
+winget install MongoDB.Shell
+```
+
+```powershell
+& "C:\Program Files\PostgreSQL\16\bin\createdb.exe" -h 127.0.0.1 -U postgres repair
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+Copy-Item .env.example .env
+repair-agent setup
+uvicorn repair_agent.api:app --port 8000
+```
+
+<details><summary>Without Docker for the app (macOS, Linux), and the command line</summary>
 
 ```bash
 docker compose up -d postgres mongo
@@ -34,7 +54,7 @@ repair-agent run-day
 | `repair-agent chat V04` | talk to the agent in the terminal (needs a live model) |
 | `repair-agent schedule` / `cases` / `reset` | show the schedule, show open cases, start over |
 | `repair-agent phone V01` | ring your own phone through Twilio, see `.env.example` |
-| `pytest` | 72 tests on separate test databases, about 20 seconds, no key |
+| `pytest` | 83 tests on separate test databases, about 30 seconds, no key |
 | `python scripts/make_docs.py` | regenerate the evidence pages in `docs/` |
 
 </details>
@@ -52,8 +72,8 @@ repair-agent run-day
 | Flow diagram and design choices | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | Integration design, one page | [`docs/INTEGRATION.md`](docs/INTEGRATION.md) · [PDF](docs/INTEGRATION.pdf) |
 | 10 training samples | [`finetune/samples.jsonl`](finetune/samples.jsonl) |
-| Demo video (2.5 minutes, captions, no sound) | [`docs/demo.mp4`](docs/demo.mp4), recorded with [`scripts/record_demo.js`](scripts/record_demo.js) |
-| LangSmith traces | **Not shared yet**: a working LangSmith key is missing. [`scripts/share_traces.py`](scripts/share_traces.py) makes one successful and one failed trace and prints both links |
+| Demo video (2.5 minutes, captions, no sound; model answers replayed from recordings) | [`docs/demo.mp4`](docs/demo.mp4), recorded with [`scripts/record_demo.js`](scripts/record_demo.js) |
+| LangSmith traces | **Not shared yet**: a working LangSmith key is missing. [`scripts/share_traces.py`](scripts/share_traces.py) makes one successful and one failed trace and prints both public links. It runs with a live model, or in replay mode with only the LangSmith key |
 
 ## The 8 test cases
 
