@@ -72,7 +72,7 @@ repair-agent run-day
 | Flow diagram and design choices | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | Integration design, one page | [`docs/INTEGRATION.md`](docs/INTEGRATION.md) · [PDF](docs/INTEGRATION.pdf) |
 | 10 training samples | [`finetune/samples.jsonl`](finetune/samples.jsonl) |
-| Demo video (2.5 minutes, captions, no sound; model answers replayed from recordings) | [`docs/demo.mp4`](docs/demo.mp4), recorded with [`scripts/record_demo.js`](scripts/record_demo.js) |
+| Demo video (3 minutes, narrated, with captions; calls are simulated, voices synthesised, model answers replayed) | [`docs/demo.mp4`](docs/demo.mp4), built by [`scripts/video`](scripts/video) |
 | LangSmith traces | **Not shared yet**: a working LangSmith key is missing. [`scripts/share_traces.py`](scripts/share_traces.py) makes one successful and one failed trace and prints both public links. It runs with a live model, or in replay mode with only the LangSmith key |
 
 ## The 8 test cases

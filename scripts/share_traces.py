@@ -16,6 +16,7 @@ import os
 import time
 
 from langsmith import Client
+from langsmith.utils import LangSmithError
 
 from repair_agent import calls, setup
 from repair_agent.config import ROOT, settings
@@ -58,10 +59,18 @@ def main() -> None:
     run(f"trace-failed-{stamp}", script)
 
     client.flush()
-    links = {
-        "successful": share(client, f"trace-success-{stamp}"),
-        "failed": share(client, f"trace-failed-{stamp}"),
-    }
+    try:
+        links = {
+            "successful": share(client, f"trace-success-{stamp}"),
+            "failed": share(client, f"trace-failed-{stamp}"),
+        }
+    except LangSmithError:  # a tracing key (lsv2_tr_...) can send runs but not read or share them
+        print(
+            f"The key cannot read or share traces. In LangSmith, open project "
+            f"{os.environ.get('LANGSMITH_PROJECT', 'default')}, find trace-success-{stamp} and "
+            f"trace-failed-{stamp}, and press Share on each."
+        )
+        return
     print(json.dumps(links, indent=2))
     (ROOT / "docs" / "langsmith_traces.json").write_text(json.dumps(links, indent=2) + "\n", encoding="utf-8")
 

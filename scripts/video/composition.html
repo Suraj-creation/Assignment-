@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Deva"; src: local("Nirmala UI"), local("Nirmala Text"), local("Noto Sans Devanagari"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0c1018; }
+  body { font-family: "Inter", "Deva", sans-serif; color: #e9edf6; }
+  #root { position: relative; width: 1920px; height: 1080px; background: radial-gradient(1200px 800px at 15% 0%, #172142 0%, #0c1018 60%); }
+  .scene { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; }
+  .chip { display: inline-block; font-size: 22px; font-weight: 700; padding: 8px 18px; border-radius: 999px; background: #1d2a4d; color: #a6bfff; }
+  .ok { background: #102c20; color: #6bd8a4; }
+  .warn { background: #30220b; color: #f3c16b; }
+  .bad { background: #38150f; color: #ff9f95; }
+  .card { background: #131926; border: 1.5px solid #242e43; border-radius: 22px; }
+  .mono { font-family: "JetBrains Mono", "Deva", monospace; white-space: pre-wrap; word-break: break-word; }
+
+  /* title */
+  #s-title h1 { font-size: 104px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.08; }
+  #s-title p { font-size: 36px; color: #bac3d6; }
+
+  /* flow */
+  .node { position: absolute; width: 400px; padding: 26px 24px; text-align: center; }
+  .node b { display: block; font-size: 32px; margin-bottom: 8px; }
+  .node span { font-size: 22px; color: #bac3d6; line-height: 1.35; display: block; }
+  #f-lines text { fill: #bac3d6; stroke: none; font-size: 21px; }
+  #s-flow .node { padding: 24px 22px; }
+  .h2 { position: absolute; left: 96px; top: 70px; font-size: 52px; font-weight: 900; }
+
+  /* call */
+  #c-title { left: 56px; top: 34px; display: flex; gap: 18px; align-items: center; font-size: 34px; font-weight: 700; }
+  #c-dots { right: 56px; top: 40px; display: flex; gap: 10px; }
+  #c-dots i { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #36425c; display: grid; place-items: center; font-style: normal; font-size: 20px; font-weight: 700; color: #97a2b9; }
+  #c-dots i.done { background: #102c20; border-color: #1f5a40; color: #6bd8a4; }
+  #c-dots i.now { background: #8aaaff; border-color: #8aaaff; color: #0b1020; }
+  #call-card { left: 56px; top: 112px; width: 800px; height: 900px; padding: 36px 34px; }
+  #c-who { display: flex; gap: 22px; align-items: center; }
+  #c-avatar { width: 92px; height: 92px; border-radius: 50%; background: #2451c9; display: grid; place-items: center; font-size: 36px; font-weight: 900; }
+  #c-name { font-size: 36px; font-weight: 700; }
+  #c-meta { font-size: 19px; color: #97a2b9; margin-top: 4px; white-space: nowrap; }
+  #c-status { margin-left: auto; font-size: 20px; font-weight: 700; color: #6bd8a4; white-space: nowrap; }
+  #c-wave { display: flex; align-items: center; gap: 6px; height: 96px; margin: 22px 0 16px; }
+  #c-wave i { flex: 1; border-radius: 4px; background: #36425c; height: 6px; }
+  #c-said { height: 318px; overflow: hidden; }
+  #c-speaker { font-size: 20px; font-weight: 900; letter-spacing: .12em; color: #8aaaff; margin-bottom: 12px; }
+  #c-text { font-size: 36px; line-height: 1.42; font-weight: 700; }
+  #c-sub { font-size: 24px; line-height: 1.4; color: #97a2b9; margin-top: 14px; }
+  #c-key { position: absolute; right: 48px; top: 190px; width: 96px; height: 96px; border-radius: 24px; background: #8aaaff; color: #0b1020; font-size: 52px; font-weight: 900; display: none; place-items: center; }
+  #c-saved-head { font-size: 19px; font-weight: 700; color: #97a2b9; margin: 14px 0 10px; }
+  #c-saved { display: flex; flex-wrap: wrap; gap: 10px; min-height: 96px; align-content: flex-start; }
+  #c-saved span { font-size: 20px; padding: 8px 14px; border-radius: 12px; background: #1b2334; color: #bac3d6; }
+  #c-saved span b { color: #e9edf6; }
+  #c-outcome { position: absolute; left: 40px; right: 40px; bottom: 32px; display: flex; gap: 18px; align-items: center; font-size: 24px; line-height: 1.35; }
+  #c-phone { left: 880px; top: 112px; width: 500px; height: 910px; overflow: hidden; border-radius: 26px; border: 1.5px solid #242e43; background: #131926; }
+  #c-phone img { position: absolute; top: 0; left: 0; width: 100%; display: none; }
+  #c-phone::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(transparent, #131926 85%); }
+  #c-side { left: 1404px; top: 112px; width: 460px; }
+  #c-side h4 { font-size: 19px; color: #97a2b9; margin: 0 0 10px; }
+  #c-cell img, #c-case img { width: 460px; display: none; border-radius: 14px; }
+  #c-case { margin-top: 22px; }
+  #c-case img { padding: 14px; background: #131926; }
+  #c-json { margin-top: 22px; padding: 18px 20px; font-size: 18px; line-height: 1.45; color: #cdd7ee; display: none; max-height: 430px; overflow: hidden; }
+  #c-note { left: 56px; bottom: 22px; font-size: 19px; color: #97a2b9; }
+  #c-cap { left: 56px; width: 800px; top: 850px; text-align: center; display: none; }
+
+  /* day */
+  #d-head { left: 160px; top: 30px; font-size: 40px; font-weight: 900; }
+  #d-win { left: 160px; top: 104px; width: 1600px; height: 876px; overflow: hidden; border-radius: 22px; border: 1.5px solid #36425c; background: #0c1018; box-shadow: 0 30px 80px rgb(0 0 0 / .45); }
+  #d-win img { position: absolute; top: 0; left: 0; width: 1600px; height: 1000px; transform-origin: 0 0; display: none; }
+
+  /* db */
+  .pane { position: absolute; top: 160px; height: 800px; padding: 28px 30px; overflow: hidden; }
+  .pane h3 { font-size: 21px; color: #8aaaff; margin-bottom: 18px; font-family: "JetBrains Mono", monospace; }
+  .pane .mono { font-size: 19px; line-height: 1.55; color: #d5def3; }
+  #db-left { left: 56px; width: 780px; }
+  #db-right { left: 860px; width: 1004px; }
+  #db-below { margin-top: 26px; color: #97a2b9 !important; font-size: 16px !important; }
+
+  /* integration, end */
+  #s-end table { position: absolute; left: 96px; top: 170px; width: 1728px; border-collapse: collapse; font-size: 28px; }
+  #s-end td { padding: 17px 18px; border-bottom: 1.5px solid #242e43; }
+  #s-end td:first-child { width: 80px; color: #97a2b9; }
+  #s-end td:last-child { width: 130px; text-align: right; color: #6bd8a4; font-weight: 900; }
+
+  /* narration subtitle */
+  #nar { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); max-width: 1500px; font-size: 28px; line-height: 1.4; text-align: center; padding: 12px 28px; border-radius: 16px; background: rgb(5 8 14 / .82); display: none; z-index: 5; white-space: nowrap; }
+  #bar { position: absolute; left: 0; bottom: 0; height: 6px; background: #8aaaff; z-index: 6; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1920" data-height="1080">
+
+  <div class="scene" id="s-title">
+    <div class="abs" style="left:96px;top:250px;width:1500px">
+      <span class="chip">AI/ML assignment · Voice AI agent</span>
+      <h1 style="margin:34px 0 30px">Confirm tomorrow’s<br>repair visits by phone</h1>
+      <p>LangGraph · LangChain · RAG · PostgreSQL · MongoDB</p>
+    </div>
+    <p class="abs" style="left:96px;bottom:110px;font-size:24px;color:#97a2b9">10 visits · 3 technicians · 4 on the waiting list · all data is made up</p>
+  </div>
+
+  <div class="scene" id="s-flow">
+    <div class="h2">How one day runs</div>
+    <p class="abs" style="left:96px;top:140px;font-size:24px;color:#97a2b9">Call graph: one per customer, many in parallel. Day graph: decisions and human review.</p>
+    <svg class="abs" width="1920" height="1080" fill="none" stroke="#5f719c" stroke-width="3" id="f-lines">
+      <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8aaaff" stroke="none"/></marker></defs>
+      <path data-n="1" d="M496 270H756" marker-end="url(#tip)"/>
+      <text data-n="1" x="628" y="254" text-anchor="middle">1 or 3</text>
+      <path data-n="2" d="M1160 255H1420" marker-end="url(#tip)"/>
+      <text data-n="2" x="1292" y="240" text-anchor="middle">question</text>
+      <path data-n="2" d="M1424 335H1164" marker-end="url(#tip)"/>
+      <text data-n="2" x="1292" y="362" text-anchor="middle">answer</text>
+      <path data-n="3" d="M960 390V496" marker-end="url(#tip)"/>
+      <text data-n="3" x="944" y="450" text-anchor="end">burning smell, or asks for a person</text>
+      <path data-n="3" d="M430 390V585H756" marker-end="url(#tip)"/>
+      <text data-n="3" x="592" y="570" text-anchor="middle">urgent at any time</text>
+      <path data-n="4" d="M960 670V756" marker-end="url(#tip)"/>
+      <text data-n="4" x="976" y="720" text-anchor="start">urgent case</text>
+      <path data-n="4" d="M1160 372H1290V776H1164" marker-end="url(#tip)"/>
+      <text data-n="4" x="1306" y="620" text-anchor="start">done, not home, too vague</text>
+      <path data-n="4" d="M200 390V890H756" marker-end="url(#tip)"/>
+      <text data-n="4" x="214" y="874" text-anchor="start">2, no answer, wrong keys</text>
+      <path data-n="4" d="M760 800H330V394" marker-end="url(#tip)"/>
+      <text data-n="4" x="346" y="784" text-anchor="start">call again, or offer a free slot</text>
+      <path data-n="5" d="M1160 830H1420" marker-end="url(#tip)"/>
+      <text data-n="5" x="1292" y="815" text-anchor="middle">visits on hold</text>
+      <path data-n="5" d="M1424 890H1164" marker-end="url(#tip)"/>
+      <text data-n="5" x="1292" y="920" text-anchor="middle">staff decision</text>
+    </svg>
+    <div class="node card" data-n="0" style="left:96px;top:200px;height:190px"><b>Calling agent</b><span>Press 1 confirm, 2 cancel, 3 reschedule. Wrong keys: asks again.</span></div>
+    <div class="node card" data-n="1" style="left:760px;top:200px;height:190px"><b>Detail agent</b><span>Time slot, problem, landmark. Keys, speech or text, Hindi or English, to JSON.</span></div>
+    <div class="node card" data-n="2" style="left:1424px;top:200px;height:190px"><b>FAQ with RAG</b><span>Answers only from the FAQ and price list. Otherwise a person calls back.</span></div>
+    <div class="node card bad" data-n="3" style="left:760px;top:500px;height:170px"><b>Human handoff</b><span>Safety advice at once. Opens an urgent case.</span></div>
+    <div class="node card" data-n="4" style="left:760px;top:760px;height:170px"><b>Decision agent</b><span>Keeps, moves, frees or holds each slot, with a reason.</span></div>
+    <div class="node card warn" data-n="5" style="left:1424px;top:760px;height:170px"><b>Human review</b><span>The day graph pauses until staff keep, move or cancel.</span></div>
+  </div>
+
+  <div class="scene" id="s-call">
+    <div class="abs" id="c-title"><span class="chip" id="c-badge"></span><span id="c-name-of-case"></span></div>
+    <div class="abs" id="c-dots"></div>
+    <div class="abs card" id="call-card">
+      <div id="c-who"><div id="c-avatar"></div><div><div id="c-name"></div><div id="c-meta"></div></div><div id="c-status"></div></div>
+      <div id="c-wave"></div>
+      <div id="c-said"><div id="c-speaker"></div><div id="c-text"></div><div id="c-sub"></div></div>
+      <div id="c-key"></div>
+      <div id="c-saved-head">Saved to PostgreSQL · call_responses</div>
+      <div id="c-saved"></div>
+      <div id="c-outcome"></div>
+    </div>
+    <div class="abs" id="c-phone"></div>
+    <div class="abs" id="c-side">
+      <h4>This technician slot</h4><div id="c-cell"></div>
+      <div id="c-case"></div>
+      <div class="card mono" id="c-json"></div>
+    </div>
+    <div class="abs chip" id="c-cap"></div>
+    <div class="abs" id="c-note">Simulated call on mock data · voices synthesised for this video · model answers are recorded gpt-4.1-mini output, replayed</div>
+  </div>
+
+  <div class="scene" id="s-day">
+    <div class="abs" id="d-head"></div>
+    <div class="abs" id="d-win"></div>
+  </div>
+
+  <div class="scene" id="s-db">
+    <div class="h2" id="db-title"></div>
+    <div class="pane card" id="db-left"><h3></h3><div class="mono"></div></div>
+    <div class="pane card" id="db-right"><h3></h3><div class="mono"></div><div class="mono" id="db-below"></div></div>
+  </div>
+
+  <div class="scene" id="s-integration">
+    <div class="h2">Plugging into an existing booking platform <span class="chip warn" style="margin-left:20px">design, not built</span></div>
+    <div class="node card" style="left:96px;top:280px;width:460px;height:440px"><b>Booking platform</b><span style="margin-top:30px">Stays the owner of bookings</span><span style="margin-top:30px">GET /bookings?date=<br>GET /technicians?date=<br>PATCH /bookings/{id}<br>with If-Match and Idempotency-Key</span></div>
+    <div class="node card" style="left:730px;top:280px;width:460px;height:440px"><b>Voice agent service</b><span style="margin-top:30px">Signed webhooks in, saved to an inbox</span><span style="margin-top:24px">LangGraph · PostgreSQL · MongoDB</span><span style="margin-top:24px">Outbox retries after 1, 5 and 30 minutes, then alerts staff</span></div>
+    <div class="node card" style="left:1364px;top:280px;width:460px;height:440px"><b>Telephony and staff</b><span style="margin-top:30px">Twilio or Exotel: keys, speech, call status</span><span style="margin-top:30px">Staff console: urgent and unclear cases</span><span style="margin-top:30px">Failed call: apology, slot held, urgent case</span></div>
+    <svg class="abs" width="1920" height="1080" stroke="#8aaaff" stroke-width="3" fill="none"><path d="M566 500h154M710 490l12 10-12 10M576 490l-12 10 12 10M1200 500h154M1344 490l12 10-12 10M1210 490l-12 10 12 10"/></svg>
+    <p class="abs" style="left:96px;top:780px;font-size:26px;color:#bac3d6">Full page: docs/INTEGRATION.pdf</p>
+  </div>
+
+  <div class="scene" id="s-end">
+    <div class="h2">Results of the 8 test cases</div>
+    <table><tbody id="e-rows"></tbody></table>
+    <p class="abs" style="left:96px;top:830px;font-size:30px">github.com/Suraj-creation/Assignment-</p>
+    <p class="abs" id="e-credit" style="right:96px;top:836px;font-size:22px;color:#97a2b9">Music: Sascha Ende, ende.app (CC BY 4.0)</p>
+  </div>
+
+  <div id="nar"></div>
+  <div id="bar"></div>
+</div>
+
+<script src="assets/gsap.min.js"></script>
+<script>
+  const DATA = __DATA__;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const ease = (v) => 1 - Math.pow(1 - clamp(v), 3);
+  const SLOTS = {"09-11": "9–11 AM", "11-13": "11 AM–1 PM", "14-16": "2–4 PM", "16-18": "4–6 PM"};
+
+  // Every screenshot is in the page from the start, so no frame waits for an image to load.
+  const images = {};
+  const holder = {phone: "c-phone", cell: "c-cell", case: "c-case", cam: "d-win"};
+  function image(kind, src) {
+    const id = kind + " " + src;
+    if (!images[id]) {
+      const img = document.createElement("img");
+      img.src = src;
+      $(holder[kind]).appendChild(img);
+      images[id] = img;
+    }
+    return images[id];
+  }
+  for (const e of DATA.events) {
+    if (e.k === "shot") { image("phone", e.phone); image("cell", e.cell); }
+    if (e.k === "case") image("case", e.img);
+    if (e.k === "cam") image("cam", e.img);
+  }
+  const show = (kind, src) => {
+    for (const [id, img] of Object.entries(images)) {
+      if (id.startsWith(kind + " ")) img.style.display = id === kind + " " + src ? "block" : "none";
+    }
+  };
+  const bars = Array.from({length: 56}, () => $("c-wave").appendChild(document.createElement("i")));
+  const dots = DATA.scenes.filter((s) => s.kind === "call").map((s) => {
+    const dot = $("c-dots").appendChild(document.createElement("i"));
+    dot.textContent = s.number;
+    return dot;
+  });
+  const calls = DATA.scenes.filter((s) => s.kind === "call");
+  if (!DATA.music) $("e-credit").style.display = "none";
+
+  function renderCall(s, t, past) {
+    const last = (k) => past.filter((e) => e.k === k).pop();
+    $("c-badge").textContent = `Test case ${s.number}`;
+    $("c-name-of-case").textContent = s.title;
+    calls.forEach((c, i) => dots[i].className = c === s ? "now" : c.start < s.start ? "done" : "");
+    $("c-name").textContent = s.customer;
+    $("c-avatar").textContent = s.customer.split(" ").map((w) => w[0]).join("");
+    $("c-meta").textContent = `${s.appliance} · 29 Dec, ${SLOTS[s.slot]} · ${s.language}`;
+
+    const status = last("status");
+    let label = status ? status.text : "";
+    if (status && status.live) {
+      const seconds = Math.floor(t - status.t);
+      label += ` 00:${String(seconds).padStart(2, "0")}`;
+    }
+    $("c-status").textContent = label;
+    const ringing = label.startsWith("Ringing");
+    const pulse = ringing ? (t * 2.2) % 1 : 0;
+    $("c-avatar").style.boxShadow = ringing ? `0 0 0 ${4 + pulse * 18}px rgb(138 170 255 / ${0.55 * (1 - pulse)})` : "none";
+
+    const line = past.filter((e) => e.k === "line" && e.who !== "narrator").pop();
+    const talking = line && t < line.end;
+    $("c-speaker").textContent = line ? (line.who === "agent" ? "AGENT" : "CUSTOMER") : "";
+    $("c-speaker").style.color = line && line.who === "customer" ? "#f3c16b" : "#8aaaff";
+    const text = line ? line.text : "";
+    $("c-text").textContent = text;
+    $("c-text").style.fontSize = text.length > 190 ? "29px" : text.length > 110 ? "33px" : "40px";
+    $("c-sub").textContent = line && line.sub ? line.sub : "";
+    const at = talking ? Math.floor((t - line.t) * 30) : -99;
+    bars.forEach((bar, i) => {
+      const value = talking ? line.env[at - Math.abs(i - 28)] || 0 : 0;
+      bar.style.height = `${6 + value * 86}px`;
+      bar.style.background = value > 0.04 ? (line.who === "customer" ? "#f3c16b" : "#8aaaff") : "#36425c";
+    });
+
+    const key = last("key");
+    const pressed = key && t - key.t < 1.2;
+    $("c-key").style.display = pressed ? "grid" : "none";
+    if (pressed) {
+      $("c-key").textContent = key.key;
+      $("c-key").style.transform = `scale(${1.25 - 0.25 * ease((t - key.t) * 4)})`;
+    }
+
+    const saved = past.filter((e) => e.k === "saved");
+    $("c-saved").innerHTML = "";
+    for (const row of saved) {
+      const tag = $("c-saved").appendChild(document.createElement("span"));
+      tag.textContent = `${row.did} → `;
+      tag.appendChild(document.createElement("b")).textContent = row.meaning;
+      tag.style.opacity = ease((t - row.t) * 4);
+    }
+
+    const outcome = last("outcome");
+    $("c-outcome").innerHTML = "";
+    if (outcome) {
+      const chip = $("c-outcome").appendChild(document.createElement("span"));
+      chip.className = `chip ${outcome.tone}`;
+      chip.textContent = outcome.text;
+      $("c-outcome").appendChild(document.createElement("span")).textContent = outcome.reason;
+      $("c-outcome").style.opacity = ease((t - outcome.t) * 3);
+    }
+
+    const shot = last("shot");
+    if (shot) { show("phone", shot.phone); show("cell", shot.cell); }
+    const card = last("case");
+    show("case", card ? card.img : "");
+    const json = last("json");
+    $("c-json").style.display = json ? "block" : "none";
+    if (json) { $("c-json").textContent = json.text; $("c-json").style.opacity = ease((t - json.t) * 3); }
+
+    const cap = last("cap");
+    $("c-cap").style.display = cap && t < cap.end && !talking ? "block" : "none";
+    if (cap) $("c-cap").textContent = cap.text;
+  }
+
+  function renderDay(t, past) {
+    const cams = past.filter((e) => e.k === "cam");
+    const now = cams[cams.length - 1];
+    const head = past.filter((e) => e.k === "head").pop();
+    $("d-head").textContent = head ? head.text : "";
+    if (!now) return;
+    show("cam", now.img);
+    const before = cams[cams.length - 2] || {cx: 720, cy: 450, z: 1};
+    const p = ease((t - now.t) / 1.1);
+    const mix = (a, b) => a + (b - a) * p;
+    const z = mix(before.z, now.z) * (1 + 0.012 * clamp((t - now.t) / 6));
+    const k = 1600 / 1440;                       // screenshot CSS pixels to window pixels
+    const x = Math.min(0, Math.max(1600 - 1600 * z, 800 - mix(before.cx, now.cx) * k * z));
+    const y = Math.min(0, Math.max(876 - 1000 * z, 438 - mix(before.cy, now.cy) * k * z));
+    images["cam " + now.img].style.transform = `translate(${x}px, ${y}px) scale(${z})`;
+  }
+
+  function renderAt(t) {
+    const scene = DATA.scenes.find((s) => t >= s.start && t < s.end) || DATA.scenes[DATA.scenes.length - 1];
+    for (const el of document.querySelectorAll(".scene")) el.style.display = el.id === `s-${scene.kind}` ? "block" : "none";
+    const node = $(`s-${scene.kind}`);
+    const first = scene.start === 0;
+    const final = scene === DATA.scenes[DATA.scenes.length - 1];
+    node.style.opacity = (first ? 1 : ease((t - scene.start) / 0.35)) * (final ? 1 : clamp((scene.end - t) / 0.18));
+    const past = DATA.events.filter((e) => e.t <= t && e.t >= scene.start && e.t < scene.end);
+
+    if (scene.kind === "title") {
+      node.firstElementChild.style.transform = `translateY(${18 * (1 - ease(t / 0.9))}px)`;
+    } else if (scene.kind === "flow") {
+      const step = (scene.end - scene.start) / 12;
+      for (const el of node.querySelectorAll("[data-n]")) {
+        el.style.opacity = 0.12 + 0.88 * ease((t - scene.start - 0.3 - Number(el.dataset.n) * step) * 2);
+      }
+    } else if (scene.kind === "call") {
+      renderCall(scene, t, past);
+    } else if (scene.kind === "day") {
+      renderDay(t, past);
+    } else if (scene.kind === "db") {
+      $("db-title").textContent = scene.title;
+      for (const [id, pane] of [["db-left", scene.left], ["db-right", scene.right]]) {
+        $(id).querySelector("h3").textContent = pane.label;
+        $(id).querySelector(".mono").textContent = pane.text;
+        $(id).style.opacity = ease((t - scene.start - (id === "db-right" ? 1.2 : 0)) * 2);
+      }
+      $("db-below").textContent = scene.right.below || "";
+    } else if (scene.kind === "end") {
+      if (!$("e-rows").children.length || $("e-rows").dataset.done !== "1") {
+        $("e-rows").innerHTML = "";
+        for (const row of scene.rows) {
+          const tr = $("e-rows").appendChild(document.createElement("tr"));
+          for (const cell of row) tr.appendChild(document.createElement("td")).textContent = cell;
+        }
+        $("e-rows").dataset.done = "1";
+      }
+      [...$("e-rows").children].forEach((tr, i) => tr.style.opacity = ease((t - scene.start - 0.15 * i) * 3));
+    }
+
+    const narration = past.filter((e) => e.k === "line" && e.who === "narrator").pop();
+    const speaking = narration && t < narration.end && scene.kind !== "title";
+    $("nar").style.display = speaking ? "block" : "none";
+    if (speaking) {
+      $("nar").textContent = narration.text.replace("F A Q", "FAQ").replace("Postgres ", "PostgreSQL ").replace("Mongo ", "MongoDB ");
+      $("nar").style.whiteSpace = narration.text.length > 95 ? "normal" : "nowrap";
+      $("nar").style.width = narration.text.length > 95 ? "1400px" : "auto";
+    }
+    $("bar").style.width = `${(t / DATA.duration) * 1920}px`;
+  }
+
+  window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = gsap.timeline({paused: true}).to({}, {duration: DATA.duration});
+  renderAt(0);
+</script>
+</body>
+</html>

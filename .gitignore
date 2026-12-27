@@ -9,3 +9,7 @@ venv/
 .ruff_cache/
 .models/
 *.egg-info/
+
+# demo video build (see scripts/video/README.md)
+node_modules/
+video-work/
